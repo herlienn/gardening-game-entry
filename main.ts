@@ -1,3 +1,15 @@
+// Sprout & Season — A Garden Year: entrypoint for the make.fun gardening-game bounty.
+// This entry is a 12-bed garden played over one year (4 seasons x 7 days = 28 days); the
+// player plants, waters, harvests and sells five original crops to reach 150 coins before
+// the year ends. The game itself lives in game/ (plain static files, desktop browser, no
+// build step, no network requests); this file only hands it in: it copies game/ and
+// screenshots/ beside it to the output directory and writes dossier.json with the vendored
+// make.fun library, so the judge sees the same 4 screenshots and the same source outline
+// every run.
+// Build contract for this entry: dossier.json is byte-identical across runs (same game
+// files, same screenshots, same caps), screenshots/ holds exactly 4 JPEGs (the first by
+// name is the cover), and nothing under game/ ever fetches the network.
+
 // A working best-game-01 entry (Node 22, standard library only): the game is this directory's
 // game/ folder, plain static files a desktop browser loads offline (game/index.html and its ES
 // modules, no library and no network request), and the program hands it in. It copies game/ and
